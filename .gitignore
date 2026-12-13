@@ -2,3 +2,6 @@
 .vscode/
 .firebase/
 *.log
+docs_plantillas/
+.env
+.venv/

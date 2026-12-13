@@ -1,6 +1,6 @@
 # OrionStack Store
 
-Tienda tecnológica con carrito de compras y envío de pedidos mediante webhook.
+Tienda con carrito de compras y envío de pedidos mediante webhook.
 
 ## Estructura del Proyecto
 

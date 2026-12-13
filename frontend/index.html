@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <!-- ===================================================================
+         CONFIGURACIÓN BÁSICA DEL DOCUMENTO Y METADATOS SEO
+         Tienda catálogo contraentrega para Perú (editable)
+         =================================================================== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OrionStore Perú — Tienda Contraentrega</title>
+    <meta
+      name="description"
+      content="Landing page de e-commerce contraentrega para Perú en Soles (S/), adaptable a productos de Aliclik con envío de pedidos JSON vía webhook."
+    />
+    <meta property="og:title" content="OrionStore Perú — Tienda Contraentrega" />
+    <meta
+      property="og:description"
+      content="Explora nuestro catálogo y paga al recibir en efectivo, Yape o Plin. Envíos a Lima, Callao y provincias del Perú."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografías: Plus Jakarta Sans (títulos), DM Sans (cuerpo) y JetBrains Mono (cifras/códigos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Hoja de estilos principal (estrictamente separada en styles.css) -->
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- ===================================================================
+         BARRA DE NAVEGACIÓN SUPERIOR (CONTRATO DE 3 ZONAS)
+         Zona 1: Marca · Zona 2: 4 enlaces cortos · Zona 3: 1 CTA de pedido
+         =================================================================== -->
+    <header class="site-header" id="inicio">
+      <div class="container header-inner">
+        <!-- Zona 1: Marca en una sola línea -->
+        <a href="#inicio" class="brand-mark">OrionStore Perú</a>
+
+        <!-- Zona 2: Navegación principal limpia -->
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#catalogo" class="nav-link">Catálogo</a>
+          <a href="#beneficios" class="nav-link">Beneficios</a>
+          <a href="#resenas" class="nav-link">Reseñas</a>
+          <a href="#preguntas" class="nav-link">Preguntas</a>
+        </nav>
+
+        <!-- Zona 3: Botón principal con contador dinámico de productos en el pedido -->
+        <div class="header-action">
+          <a href="#pedido" class="btn btn-primary btn-sm" id="header-order-btn" data-scroll-order>
+            Mi pedido (<span id="header-cart-count" class="tabular-nums">0</span>)
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================================================================
+           SECCIÓN HERO: PRESENTACIÓN DE LA TIENDA CONTRAENTREGA + DESTACADO
+           =================================================================== -->
+      <section class="hero-section" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <!-- Columna de propuesta de valor de la tienda -->
+          <div class="hero-content">
+            <p class="meta-line">
+              <span>Pago contraentrega en Perú</span>
+              <span aria-hidden="true">·</span>
+              <span>Envío gratis Lima y Callao</span>
+              <span aria-hidden="true">·</span>
+              <span>Pagalo en efectivo, Yape o Plin</span>
+            </p>
+
+            <h1 id="hero-title" class="hero-title">
+              Productos que tú necesitas, pagalo cuando los recibas en tu domicilio
+            </h1>
+
+            <p class="hero-subtitle">
+              Explora nuestro catálogo seleccionado de tecnología, bienestar y hogar.
+              Puedes pedir un solo producto con descuento por volumen o combinar varios
+              en un mismo envío, sin tarjetas ni pagos adelantados.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#catalogo" class="btn btn-primary btn-lg">
+                Explorar catálogo
+              </a>
+              <a href="#pedido" class="btn btn-secondary btn-lg" data-scroll-order>
+                Ir a mi pedido
+              </a>
+            </div>
+
+            <!-- Certezas clave de compra contraentrega en Perú -->
+            <dl class="hero-facts">
+              <div class="fact-item">
+                <dt>Lima y Callao</dt>
+                <dd>Entrega en 24 a 48 horas</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Todo el Perú</dt>
+                <dd>Envíos por courier o agencia</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Ahorro por pack</dt>
+                <dd>Hasta 18% menos llevando 2 o 3</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Columna visual: Escena principal del producto estrella -->
+          <div class="hero-showcase">
+            <figure class="hero-stage">
+              <img
+                src="./assets/images/lifestyle_lumabox_cinema_1796780109454.jpg"
+                alt="Proyector portátil HD LumaBox Mini proyectando una película en sala moderna"
+                class="hero-photo"
+                referrerpolicy="no-referrer"
+              />
+              <div class="image-fallback" aria-hidden="true">
+                <span class="fallback-title">Catálogo LumaBox Perú</span>
+                <span class="fallback-caption">Despacho rápido contraentrega</span>
+              </div>
+            </figure>
+
+            <!-- Barra informativa discreta debajo de la foto principal -->
+            <div class="hero-featured-bar">
+              <div>
+                <p class="featured-kicker">Más pedido esta semana · Tecnología</p>
+                <p class="featured-name">Proyector Portátil HD — LumaBox Mini</p>
+              </div>
+              <div class="featured-action">
+                <span class="featured-price tabular-nums">S/ 159.00</span>
+                <button
+                  type="button"
+                  class="text-action-btn"
+                  id="hero-quick-detail-btn"
+                  data-open-product="lumabox-mini"
+                >
+                  Ver producto
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECCIÓN CATÁLOGO MULTI-PRODUCTO (FILTROS, BUSCADOR Y GRILLA)
+           Todos los productos se editan en un solo arreglo dentro de app.js
+           =================================================================== -->
+      <section class="section section-surface" id="catalogo" aria-labelledby="catalogo-title">
+        <div class="container">
+          <div class="catalog-top">
+            <div class="section-header section-header-compact">
+              <p class="meta-line">
+                <span>Catálogo disponible hoy</span>
+                <span aria-hidden="true">·</span>
+                <span>Precios en Soles (S/)</span>
+              </p>
+              <h2 id="catalogo-title" class="section-title">
+                Elige los productos para tu pedido
+              </h2>
+            </div>
+
+            <!-- Buscador rápido del catálogo -->
+            <div class="catalog-search-wrap">
+              <label for="catalog-search" class="sr-only">Buscar producto en el catálogo</label>
+              <input
+                type="search"
+                id="catalog-search"
+                class="field-input catalog-search-input"
+                placeholder="Buscar producto (ej. proyector, licuadora...)"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <!-- Barra de filtros interactivos por categoría (generada desde app.js) -->
+          <div class="catalog-toolbar">
+            <div
+              class="category-tabs"
+              id="category-tabs"
+              role="tablist"
+              aria-label="Filtrar catálogo por categoría"
+            >
+              <!-- Los botones de categorías se renderizan automáticamente desde app.js -->
+            </div>
+            <p class="catalog-count tabular-nums" id="catalog-results-count" aria-live="polite">
+              Mostrando 6 productos
+            </p>
+          </div>
+
+          <!-- Cuadrícula responsiva de productos (3 columnas escritorio, 2 tablet, 1 móvil) -->
+          <div class="catalog-grid" id="catalog-grid">
+            <!-- Las tarjetas de producto se renderizan dinámicamente desde CATALOGO_PRODUCTOS en app.js -->
+          </div>
+
+          <!-- Estado vacío si la búsqueda no coincide con ningún producto -->
+          <div class="catalog-empty is-hidden" id="catalog-empty">
+            <p class="catalog-empty-title">No encontramos productos con esa búsqueda.</p>
+            <p class="catalog-empty-text">
+              Prueba con otro término o restablece los filtros para ver todo el catálogo disponible.
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-catalog-btn">
+              Ver todos los productos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECCIÓN DE BENEFICIOS DE COMPRA CONTRAENTREGA
+           =================================================================== -->
+      <section class="section" id="beneficios" aria-labelledby="beneficios-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="meta-line">
+              <span>Compra sin riesgo</span>
+              <span aria-hidden="true">·</span>
+              <span>Logística nacional</span>
+            </p>
+            <h2 id="beneficios-title" class="section-title">
+              Por qué comprar contraentrega en nuestra tienda
+            </h2>
+            <p class="section-lead">
+              Diseñamos un proceso transparente para que recibas tus productos en casa
+              sin trámites complicados ni sorpresas al momento de pagar.
+            </p>
+          </div>
+
+          <div class="benefits-grid">
+            <article class="benefit-card">
+              <span class="benefit-index tabular-nums">01.</span>
+              <h3 class="benefit-title">Pagas únicamente al recibir</h3>
+              <p class="benefit-text">
+                No solicitamos datos bancarios ni tarjetas en la web. Cancelas directo al
+                repartidor con efectivo, Yape o Plin cuando tienes el pedido en tus manos.
+              </p>
+            </article>
+
+            <article class="benefit-card">
+              <span class="benefit-index tabular-nums">02.</span>
+              <h3 class="benefit-title">Ahorro automático en packs</h3>
+              <p class="benefit-text">
+                Cada producto del catálogo ofrece descuento automático si llevas 2 unidades
+                (10% menos) o 3 o más unidades (18% menos), ideal para compartir o regalar.
+              </p>
+            </article>
+
+            <article class="benefit-card">
+              <span class="benefit-index tabular-nums">03.</span>
+              <h3 class="benefit-title">Confirmación previa por WhatsApp</h3>
+              <p class="benefit-text">
+                Antes de despachar tu paquete, validamos tu dirección y el horario que más
+                te convenga para asegurar una entrega puntual.
+              </p>
+            </article>
+
+            <article class="benefit-card">
+              <span class="benefit-index tabular-nums">04.</span>
+              <h3 class="benefit-title">Garantía directa de 30 días</h3>
+              <p class="benefit-text">
+                Todos los productos pasan por revisión antes de salir de almacén en Lima y
+                cuentan con soporte y cambio rápido por falla de fábrica.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECCIÓN DE PRUEBA SOCIAL / TESTIMONIOS VERIFICADOS EN PERÚ
+           =================================================================== -->
+      <section class="section section-surface" id="resenas" aria-labelledby="resenas-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="meta-line">
+              <span>Reseñas verificadas</span>
+              <span aria-hidden="true">·</span>
+              <span>4.9/5 en más de 950 entregas en Perú</span>
+            </p>
+            <h2 id="resenas-title" class="section-title">
+              Compradores reales en Lima y provincias
+            </h2>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <p class="testimonial-rating" aria-label="5 de 5 estrellas">
+                ★★★★★ <span class="rating-numeric tabular-nums">5.0</span>
+              </p>
+              <blockquote class="testimonial-quote">
+                “Pedí el Proyector LumaBox Mini junto con la Lámpara LED para mi oficina en
+                casa. Me escribieron por WhatsApp al rato, llegó al día siguiente a Surco y
+                pagué con Yape al recibir todo sellado.”
+              </blockquote>
+              <footer class="testimonial-author">
+                <strong>Carlos Mendoza Quispe</strong>
+                <span>Santiago de Surco, Lima · Pedido combinado</span>
+              </footer>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="testimonial-rating" aria-label="5 de 5 estrellas">
+                ★★★★★ <span class="rating-numeric tabular-nums">5.0</span>
+              </p>
+              <blockquote class="testimonial-quote">
+                “Compré el Masajeador Cervical y el Cepillo Moldeador 5 en 1 para regalar a
+                mi mamá en Arequipa. Todo llegó bien protegido en 3 días y nos encantó la
+                calidad y la atención por WhatsApp.”
+              </blockquote>
+              <footer class="testimonial-author">
+                <strong>Valeria Paredes Rojas</strong>
+                <span>Cayma, Arequipa · 2 productos</span>
+              </footer>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="testimonial-rating" aria-label="5 de 5 estrellas">
+                ★★★★★ <span class="rating-numeric tabular-nums">4.9</span>
+              </p>
+              <blockquote class="testimonial-quote">
+                “Aproveché el pack de 2 Licuadoras Portátiles para llevar al gimnasio con mi
+                esposa. El descuento se aplicó directo en el resumen y el repartidor llegó
+                puntual a San Miguel.”
+              </blockquote>
+              <footer class="testimonial-author">
+                <strong>Diego Fernández Salazar</strong>
+                <span>San Miguel, Lima · Pack Dúo (2 uds)</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECCIÓN DE PEDIDO CONTRAENTREGA (RESUMEN MULTI-PRODUCTO + FORMULARIO)
+           Permite ajustar paquetes por producto, combinar ítems y enviar el JSON
+           =================================================================== -->
+      <section class="section section-order" id="pedido" aria-labelledby="pedido-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="meta-line">
+              <span>Pedido rápido contraentrega</span>
+              <span aria-hidden="true">·</span>
+              <span>Sin tarjetas</span>
+              <span aria-hidden="true">·</span>
+              <span>Confirmación por WhatsApp</span>
+            </p>
+            <h2 id="pedido-title" class="section-title">
+              Revisa tu pedido y completa tus datos de entrega
+            </h2>
+            <p class="section-lead">
+              Ajusta la cantidad o paquete de cada producto elegido e ingresa tu dirección.
+              Pagarás el monto exacto al momento de recibirlo.
+            </p>
+          </div>
+
+          <div class="order-layout">
+            <!-- Columna izquierda: Productos seleccionados y selección de paquete/cantidad -->
+            <aside class="order-cart-panel" aria-label="Productos en tu pedido">
+              <div class="cart-panel-header">
+                <h3 class="panel-title">1. Tu pedido (<span id="cart-items-label">1 producto</span>)</h3>
+                <div class="cart-panel-actions">
+                  <a href="#catalogo" class="text-action-btn">+ Agregar más</a>
+                  <button
+                    type="button"
+                    class="cart-clear-btn"
+                    id="clear-cart-btn"
+                    aria-label="Vaciar todos los productos del carrito"
+                  >
+                    Vaciar carrito
+                  </button>
+                </div>
+              </div>
+
+              <!-- Lista dinámica de productos agregados desde el catálogo -->
+              <div class="cart-items-list" id="cart-items-list">
+                <!-- Renderizado automáticamente desde app.js -->
+              </div>
+
+              <!-- Estado vacío si el cliente elimina todos los productos -->
+              <div class="cart-empty is-hidden" id="cart-empty-state">
+                <p class="cart-empty-title">Tu pedido está vacío</p>
+                <p class="cart-empty-text">
+                  Elige al menos un producto del catálogo para completar tu envío contraentrega.
+                </p>
+                <a href="#catalogo" class="btn btn-secondary btn-sm">Ir al catálogo</a>
+              </div>
+
+              <!-- Desglose en vivo del total a pagar contraentrega -->
+              <div class="order-summary" aria-live="polite">
+                <div class="summary-line">
+                  <span>Subtotal productos</span>
+                  <span class="tabular-nums" id="summary-subtotal">S/ 159.00</span>
+                </div>
+                <div class="summary-line is-hidden" id="summary-discount-row">
+                  <span>Descuento por paquete</span>
+                  <span class="summary-discount tabular-nums" id="summary-discount">- S/ 0.00</span>
+                </div>
+                <div class="summary-line">
+                  <span>Envío a domicilio</span>
+                  <span class="summary-free">Gratis</span>
+                </div>
+                <div class="summary-total">
+                  <span>Total a pagar al recibir</span>
+                  <strong class="tabular-nums" id="summary-total">S/ 159.00</strong>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Columna derecha: Formulario de envío contraentrega y confirmación -->
+            <div class="order-form-wrapper">
+              <form id="cod-order-form" class="order-form" novalidate>
+                <fieldset class="form-group">
+                  <legend class="fieldset-legend">2. Datos para la entrega contraentrega</legend>
+
+                  <!-- Nombre completo -->
+                  <div class="field">
+                    <label for="customer-name" class="field-label">
+                      Nombre y apellidos <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="customer-name"
+                      name="nombre"
+                      class="field-input"
+                      placeholder="Ej. María Fernanda Torres"
+                      autocomplete="name"
+                      required
+                    />
+                    <p class="field-error" id="error-customer-name" role="alert"></p>
+                  </div>
+
+                  <!-- WhatsApp validado estrictamente a 9 dígitos -->
+                  <div class="field">
+                    <label for="customer-whatsapp" class="field-label">
+                      WhatsApp (9 dígitos) <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <div class="phone-input-group">
+                      <span class="phone-prefix" aria-hidden="true">+51</span>
+                      <input
+                        type="tel"
+                        id="customer-whatsapp"
+                        name="whatsapp"
+                        class="field-input phone-field"
+                        placeholder="987654321"
+                        inputmode="numeric"
+                        maxlength="9"
+                        autocomplete="tel-national"
+                        required
+                      />
+                    </div>
+                    <p class="field-hint">
+                      Ingresa los 9 dígitos de tu celular para coordinar la entrega.
+                    </p>
+                    <p class="field-error" id="error-customer-whatsapp" role="alert"></p>
+                  </div>
+
+                  <!-- Departamento y Distrito en cascada para Perú -->
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="shipping-department" class="field-label">
+                        Departamento <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <select
+                        id="shipping-department"
+                        name="departamento"
+                        class="field-input field-select"
+                        required
+                      >
+                        <option value="">Selecciona departamento</option>
+                      </select>
+                      <p class="field-error" id="error-shipping-department" role="alert"></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="shipping-district" class="field-label">
+                        Distrito <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <select
+                        id="shipping-district"
+                        name="distrito"
+                        class="field-input field-select"
+                        disabled
+                        required
+                      >
+                        <option value="">Primero elige departamento</option>
+                      </select>
+                      <p class="field-error" id="error-shipping-district" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <!-- Campo condicional si elige "Otro distrito" -->
+                  <div class="field is-hidden" id="custom-district-wrapper">
+                    <label for="custom-district" class="field-label">
+                      Escribe tu distrito <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="custom-district"
+                      name="distrito_personalizado"
+                      class="field-input"
+                      placeholder="Ej. Lurín, Pachacámac o nombre de tu distrito"
+                    />
+                    <p class="field-error" id="error-custom-district" role="alert"></p>
+                  </div>
+
+                  <!-- Aviso dinámico de modalidad y tiempo de envío según departamento -->
+                  <p class="coverage-note is-hidden" id="coverage-note" aria-live="polite"></p>
+
+                  <!-- Dirección exacta -->
+                  <div class="field">
+                    <label for="shipping-address" class="field-label">
+                      Dirección exacta <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="shipping-address"
+                      name="direccion"
+                      class="field-input"
+                      placeholder="Ej. Av. Benavides 2450, Dpto 402, Urb. Higuereta"
+                      autocomplete="street-address"
+                      required
+                    />
+                    <p class="field-error" id="error-shipping-address" role="alert"></p>
+                  </div>
+
+                  <!-- Referencia opcional para el repartidor -->
+                  <div class="field">
+                    <label for="shipping-reference" class="field-label">
+                      Referencia de entrega <span class="optional-mark">(Opcional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="shipping-reference"
+                      name="referencia"
+                      class="field-input"
+                      placeholder="Ej. Frente al parque, edificio con reja gris"
+                    />
+                  </div>
+                </fieldset>
+
+                <!-- Alerta general (pedido vacío o error de red con el Webhook) -->
+                <div class="form-alert is-hidden" id="form-submit-error" role="alert"></div>
+
+                <!-- Botón principal de confirmación de pedido -->
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-order-btn">
+                  Confirmar pedido contraentrega — S/ 159.00
+                </button>
+
+                <p class="form-disclaimer">
+                  Tus datos se utilizan únicamente para coordinar el envío y la entrega.
+                </p>
+              </form>
+
+              <!-- PANTALLA DE CONFIRMACIÓN LIMPIA (se muestra tras el envío exitoso) -->
+              <div
+                id="order-confirmation"
+                class="confirmation-card is-hidden"
+                role="status"
+                aria-live="polite"
+                tabindex="-1"
+              >
+                <div class="confirmation-header">
+                  <span class="confirmation-check" aria-hidden="true">✓</span>
+                  <div>
+                    <p class="confirmation-code tabular-nums" id="confirm-order-id">PED-2026-0000</p>
+                    <h3 class="confirmation-title">¡Pedido registrado con éxito!</h3>
+                  </div>
+                </div>
+
+                <p class="confirmation-intro">
+                  Gracias, <strong id="confirm-customer-name"></strong>. En breve nos
+                  comunicaremos a tu WhatsApp <strong class="tabular-nums" id="confirm-whatsapp"></strong>
+                  para coordinar el horario exacto de entrega.
+                </p>
+
+                <dl class="confirmation-details">
+                  <div class="detail-row">
+                    <dt>Productos solicitados</dt>
+                    <dd id="confirm-items-summary"></dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt>Dirección de entrega</dt>
+                    <dd id="confirm-address"></dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt>Modalidad de despacho</dt>
+                    <dd id="confirm-modality"></dd>
+                  </div>
+                  <div class="detail-row detail-total">
+                    <dt>Total a pagar al recibir</dt>
+                    <dd class="tabular-nums" id="confirm-total"></dd>
+                  </div>
+                </dl>
+
+                <!-- Aviso visible solo mientras WEBHOOK_URL conserve la dirección de ejemplo -->
+                <p class="demo-webhook-note is-hidden" id="demo-webhook-note">
+                  Modo prueba activo: el JSON completo se registró en la consola del navegador.
+                  Reemplaza <code>WEBHOOK_URL</code> al inicio de <code>app.js</code> para enviar
+                  pedidos reales a Aliclik o Make.
+                </p>
+
+                <div class="confirmation-actions">
+                  <button type="button" class="btn btn-secondary" id="new-order-btn">
+                    Realizar otro pedido
+                  </button>
+                  <a href="#catalogo" class="btn btn-primary" id="back-to-catalog-btn">
+                    Volver al catálogo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECCIÓN DE PREGUNTAS FRECUENTES
+           =================================================================== -->
+      <section class="section section-surface" id="preguntas" aria-labelledby="faq-title">
+        <div class="container container-narrow">
+          <div class="section-header">
+            <h2 id="faq-title" class="section-title">Preguntas frecuentes</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-question">¿Puedo pedir varios productos diferentes en un solo envío?</summary>
+              <p class="faq-answer">
+                Sí. Puedes agregar todos los productos que desees desde el catálogo y
+                ajustar el paquete o cantidad de cada uno. Todo llega junto y pagas el total
+                en un solo monto al recibir.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">¿Cómo funciona el pago contraentrega?</summary>
+              <p class="faq-answer">
+                No realizas ningún pago en esta web. Al llegar tu pedido a tu domicilio en
+                Lima o Callao, pagas directamente al repartidor en efectivo, Yape o Plin.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">¿Cuánto demora el envío a provincias del Perú?</summary>
+              <p class="faq-answer">
+                Para Lima Metropolitana y Callao entregamos en 24 a 48 horas hábiles. Para
+                provincias, despachamos por courier aliado o agencia (Shalom / Olva) con un
+                tiempo estimado de 2 a 4 días hábiles.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">¿Los productos tienen garantía?</summary>
+              <p class="faq-answer">
+                Todos los artículos del catálogo cuentan con 30 días de garantía directa por
+                defectos de fábrica. Cualquier consulta la atendemos rápidamente por WhatsApp.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         PIE DE PÁGINA LIMPIO
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">OrionStore Perú · Catálogo con pago contraentrega a nivel nacional</p>
+        <p class="footer-legal">© 2026 OrionStore Perú. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         MODAL DE DETALLE DE PRODUCTO (SELECCIÓN DE PAQUETE Y ESPECIFICACIONES)
+         =================================================================== -->
+    <div
+      class="modal-backdrop is-hidden"
+      id="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-product-title"
+    >
+      <div class="modal-dialog">
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="modal-close-btn"
+          aria-label="Cerrar detalle del producto"
+        >
+          ×
+        </button>
+
+        <div class="modal-grid">
+          <!-- Imagen principal y miniaturas opcionales -->
+          <div class="modal-media">
+            <figure class="modal-stage" id="modal-stage">
+              <img
+                id="modal-main-image"
+                src=""
+                alt=""
+                referrerpolicy="no-referrer"
+              />
+              <div class="image-fallback" aria-hidden="true">
+                <span class="fallback-title" id="modal-fallback-title">Producto</span>
+                <span class="fallback-caption">Fotografía de estudio</span>
+              </div>
+            </figure>
+            <div class="modal-thumbs is-hidden" id="modal-thumbs"></div>
+          </div>
+
+          <!-- Información detallada, beneficios y selector de paquete -->
+          <div class="modal-content">
+            <p class="meta-line" id="modal-meta"></p>
+            <h3 class="modal-title" id="modal-product-title"></h3>
+            <p class="modal-description" id="modal-product-desc"></p>
+
+            <ul class="modal-benefits" id="modal-benefits-list"></ul>
+
+            <!-- Selector rápido de paquete (1x / 2x / 3x) para el producto visto -->
+            <div class="modal-package-picker">
+              <p class="picker-label">Selecciona paquete:</p>
+              <div class="modal-pack-options" id="modal-pack-options" role="radiogroup" aria-label="Paquetes del producto">
+                <!-- Generado dinámicamente desde app.js -->
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="modal-order-now-btn">
+                Pedir ahora contraentrega
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" id="modal-add-continue-btn">
+                Agregar y seguir viendo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         AVISO FLOTANTE DISCRETO AL AGREGAR PRODUCTOS AL PEDIDO
+         =================================================================== -->
+    <div class="toast is-hidden" id="cart-toast" role="status" aria-live="polite">
+      <span id="cart-toast-text">Producto agregado a tu pedido</span>
+      <a href="#pedido" class="toast-link" data-scroll-order>Ver pedido</a>
+    </div>
+
+    <!-- ===================================================================
+         BARRA INFERIOR FIJA EN MÓVIL (<= 15% DE ALTURA DEL VIEWPORT)
+         =================================================================== -->
+    <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Resumen rápido del pedido">
+      <div class="sticky-price-info">
+        <span class="sticky-label" id="sticky-bar-count">1 producto · Pagas al recibir</span>
+        <strong class="sticky-price tabular-nums" id="sticky-bar-price">S/ 159.00</strong>
+      </div>
+      <a href="#pedido" class="btn btn-primary btn-sm" data-scroll-order>
+        Finalizar pedido
+      </a>
+    </div>
+
+    <!-- ===================================================================
+         PANEL PRIVADO DE ADMINISTRADOR (100% OCULTO PARA EL CLIENTE)
+         No existe ningún botón ni enlace hacia este panel en la tienda.
+         Solo se abre escribiendo #admin al final de la URL o con Ctrl+Shift+A.
+         =================================================================== -->
+    <div
+      class="admin-overlay is-hidden"
+      id="admin-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-dialog-title"
+    >
+      <div class="admin-shell">
+        <!-- Pantalla 1: Acceso mediante clave de administrador -->
+        <section class="admin-login-card" id="admin-login-view">
+          <p class="meta-line"><span>Zona privada</span><span aria-hidden="true">·</span><span>Solo administrador</span></p>
+          <h2 id="admin-dialog-title" class="admin-title">Acceso al gestor de catálogo</h2>
+          <p class="admin-subtitle">
+            Ingresa tu clave de administrador definida en <code>ADMIN_CLAVE</code> dentro de <code>app.js</code>.
+          </p>
+
+          <form id="admin-login-form" class="admin-login-form" novalidate>
+            <div class="field">
+              <label for="admin-pin-input" class="field-label">Clave de acceso</label>
+              <input
+                type="password"
+                id="admin-pin-input"
+                class="field-input"
+                placeholder="Ingresa tu clave privada"
+                autocomplete="current-password"
+                required
+              />
+              <p class="field-error" id="admin-login-error" role="alert"></p>
+            </div>
+
+            <div class="admin-login-actions">
+              <button type="submit" class="btn btn-primary">Ingresar al panel</button>
+              <button type="button" class="btn btn-secondary" id="admin-cancel-login-btn">
+                Volver a la tienda
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Pantalla 2: Gestor visual de productos (Agregar, Editar, Pausar, Eliminar y Exportar) -->
+        <section class="admin-dashboard is-hidden" id="admin-dashboard-view">
+          <header class="admin-header">
+            <div>
+              <p class="meta-line">
+                <span>Panel privado</span>
+                <span aria-hidden="true">·</span>
+                <span id="admin-stats-line">6 productos en catálogo</span>
+              </p>
+              <h2 class="admin-title">Gestión de catálogo Aliclik</h2>
+            </div>
+
+            <div class="admin-header-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="admin-export-btn">
+                Copiar código para app.js
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="admin-reset-trigger-btn">
+                Restaurar base
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="admin-logout-btn">
+                Salir a la tienda
+              </button>
+            </div>
+          </header>
+
+          <!-- Confirmación segura en línea antes de restaurar el catálogo original -->
+          <div class="admin-confirm-bar is-hidden" id="admin-reset-confirm-bar">
+            <span>¿Restaurar el catálogo original de <code>app.js</code>? Se perderán los cambios locales.</span>
+            <div class="admin-confirm-actions">
+              <button type="button" class="btn btn-sm admin-btn-danger" id="admin-reset-confirm-btn">
+                Sí, restaurar
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="admin-reset-cancel-btn">
+                Cancelar
+              </button>
+            </div>
+          </div>
+
+          <!-- Nota clara de publicación sin servidor -->
+          <p class="admin-storage-note">
+            Los cambios se aplican de inmediato en este navegador para previsualizar. Cuando termines de editar tus productos,
+            haz clic en <strong>Copiar código para app.js</strong> y reemplaza la constante <code>CATALOGO_PRODUCTOS</code> en
+            <code>app.js</code> para que todos tus clientes vean los cambios.
+          </p>
+
+          <!-- Aviso de estado para cada acción del administrador -->
+          <div class="admin-feedback is-hidden" id="admin-feedback" role="status" aria-live="polite"></div>
+
+          <div class="admin-grid">
+            <!-- Columna izquierda: Formulario para agregar o editar un producto -->
+            <div class="admin-panel-card">
+              <div class="admin-card-head">
+                <h3 class="panel-title" id="admin-form-heading">Agregar nuevo producto</h3>
+                <button type="button" class="text-action-btn is-hidden" id="admin-cancel-edit-btn">
+                  Cancelar edición
+                </button>
+              </div>
+
+              <form id="admin-product-form" class="admin-product-form" novalidate>
+                <input type="hidden" id="admin-prod-id" />
+
+                <div class="field">
+                  <label for="admin-prod-name" class="field-label">
+                    Nombre del producto <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="admin-prod-name"
+                    class="field-input"
+                    placeholder="Ej. Humidificador Aromático LED"
+                    required
+                  />
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="admin-prod-sku" class="field-label">
+                      SKU / Código Aliclik <span class="required-mark">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="admin-prod-sku"
+                      class="field-input"
+                      placeholder="Ej. ALC-HUM-07"
+                      required
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="admin-prod-category" class="field-label">
+                      Categoría <span class="required-mark">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="admin-prod-category"
+                      list="admin-categories-list"
+                      class="field-input"
+                      placeholder="Ej. Hogar, Tecnología..."
+                      required
+                    />
+                    <datalist id="admin-categories-list"></datalist>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="admin-prod-price" class="field-label">
+                      Precio de venta (S/) <span class="required-mark">*</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="admin-prod-price"
+                      class="field-input"
+                      min="1"
+                      step="0.5"
+                      placeholder="99.00"
+                      required
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="admin-prod-old-price" class="field-label">
+                      Precio anterior (S/) <span class="optional-mark">(Opcional)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="admin-prod-old-price"
+                      class="field-input"
+                      min="0"
+                      step="0.5"
+                      placeholder="139.00"
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="admin-prod-image" class="field-label">
+                    Ruta o URL de la foto <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="admin-prod-image"
+                    class="field-input"
+                    placeholder="./assets/images/mi-foto.jpg o https://..."
+                    required
+                  />
+                  <p class="field-hint">
+                    Puedes pegar la URL de una imagen o usar una foto guardada en <code>./assets/images/</code>.
+                  </p>
+                </div>
+
+                <div class="field">
+                  <label for="admin-prod-summary" class="field-label">
+                    Resumen corto (1 línea para la tarjeta) <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="admin-prod-summary"
+                    class="field-input"
+                    placeholder="Ej. Aroma continuo por 8 horas con luz cálida y apagado automático."
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="admin-prod-desc" class="field-label">
+                    Descripción completa (para el detalle)
+                  </label>
+                  <textarea
+                    id="admin-prod-desc"
+                    class="field-input field-textarea"
+                    rows="3"
+                    placeholder="Explica los beneficios principales y cómo se usa el producto..."
+                  ></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="admin-prod-benefits" class="field-label">
+                    Beneficios (escribe uno por línea)
+                  </label>
+                  <textarea
+                    id="admin-prod-benefits"
+                    class="field-input field-textarea"
+                    rows="3"
+                    placeholder="Silencioso para dormitorio&#10;Carga USB-C universal&#10;Incluye cable y manual en español"
+                  ></textarea>
+                </div>
+
+                <label class="admin-checkbox-row">
+                  <input type="checkbox" id="admin-prod-active" checked />
+                  <span>Producto activo (visible para los clientes en la tienda)</span>
+                </label>
+
+                <p class="field-error" id="admin-form-error" role="alert"></p>
+
+                <button type="submit" class="btn btn-primary btn-block" id="admin-save-btn">
+                  Agregar producto al catálogo
+                </button>
+              </form>
+            </div>
+
+            <!-- Columna derecha: Listado de productos actuales para editar, pausar o eliminar -->
+            <div class="admin-panel-card">
+              <div class="admin-card-head">
+                <h3 class="panel-title">Productos cargados</h3>
+                <span class="admin-list-hint">Los pausados no aparecen a los clientes</span>
+              </div>
+
+              <div class="admin-products-list" id="admin-products-list">
+                <!-- Generado dinámicamente desde app.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Lógica de la tienda (separada en app.js) -->
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
