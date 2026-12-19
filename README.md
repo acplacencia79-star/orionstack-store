@@ -1,6 +1,6 @@
 # OrionStore Perú (`orionstack-store`)
 
-Frontend estático de e-commerce contraentrega para Perú (la momeda está en Soles `S/`),se ha diseñado con una arquitectura desacoplada para integrarse vía webhook con un backend propio.
+Frontend estático de e-commerce contraentrega para Perú (la moneda está en Soles `S/`), se ha diseñado con una arquitectura desacoplada para integrarse vía webhook con un backend propio.
 
 ## Estructura del Proyecto
 
@@ -12,6 +12,7 @@ orionstack-store/
 │   ├── styles.css       # Mantiene un diseño responsivo (mobile-first)
 │   ├── app.js           # Catálogo dinámico, carrito, validaciones y fetch() al webhook
 │   └── 404.html         # Página de error para rutas no encontradas
+├── .github/workflows/   # Despliegue automático en firebase hosting (solo la rama main)    
 ├── .firebaserc          # Vinculación del proyecto con Firebase
 ├── firebase.json        # Configuración de Firebase Hosting (carpeta pública: frontend)
 ├── .gitignore           # Exclusión de archivos locales, temporales y borradores
@@ -26,6 +27,18 @@ orionstack-store/
 
 ## Cómo probarlo localmente
 
-1. Abre `frontend/index.html` usando una extensión como *Live Server* (recomendado para que carguen correctamente las rutas relativas de `assets/`).
+1. Abre `frontend/index.html` usando una extensión como *Live Server* (recomendado en modo prueba para que carguen correctamente las rutas relativas de `assets/`).
 2. Configura `WEBHOOK_URL` en `frontend/app.js` cuando tengas tu endpoint receptor listo.
 3. Agrega productos al carrito y prueba el formulario de pedido.
+
+## Seguridad
+
+1. **Sin secretos en el cliente:** El frontend no almacena contraseñas, tokens ni credenciales.
+2. **Prevención de XSS:** El renderizado dinámico usa `createElement` y `textContent` en lugar de `innerHTML` con datos interpolados, además de validar URLs de imagen (`./`, `/` o `https://`).
+3. **Cabeceras HTTP (`firebase.json`):** Incluye `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy`.
+4. **Fetch protegido:** Validación de protocolo `https://` y límite de tiempo (`AbortController`, 12 s) al enviar pedidos.
+
+## Despliegue (CI/CD)
+
+1. Los cambios se desarrollan y prueban en la rama `dev`.
+2. Al hacer merge/push a `main`, **GitHub Actions** despliega automáticamente la carpeta `frontend/` en Firebase Hosting.
