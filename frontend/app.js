@@ -29,7 +29,7 @@ const WEBHOOK_URL = "https://hook.us1.make.com/REEMPLAZA_CON_TU_WEBHOOK";
 const ADMIN_CLAVE = "1234";
 
 /**
- * Clave usada para guardar cambios locales del catálogo en este navegador.
+ * Clave usada para guardar cambios locales del catálogo en el navegador.
  */
 const CLAVE_STORAGE_CATALOGO = "orionstore_catalogo_v1";
 
