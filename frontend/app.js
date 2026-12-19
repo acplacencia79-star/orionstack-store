@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ============================================================================
  * LÓGICA DE TIENDA CATÁLOGO CONTRAENTREGA — PERÚ (COMPATIBLE CON ALICLIK)
  * ============================================================================
@@ -18,20 +18,9 @@
 
 /**
  * URL del Webhook que recibirá cada pedido en formato JSON mediante fetch() POST.
- * Ejemplo: "https://hook.us1.make.com/tu-codigo-aqui"
+ * Ejemplo: "https://n8n.orionstack.tech/webhook/tu-endpoint"
  */
 const WEBHOOK_URL = "https://hook.us1.make.com/REEMPLAZA_CON_TU_WEBHOOK";
-
-/**
- * Clave privada para acceder al panel oculto de administrador (#admin o Ctrl+Shift+A).
- * Cámbiala por una contraseña propia antes de publicar tu tienda.
- */
-const ADMIN_CLAVE = "1234";
-
-/**
- * Clave usada para guardar cambios locales del catálogo en el navegador.
- */
-const CLAVE_STORAGE_CATALOGO = "orionstore_catalogo_v1";
 
 /**
  * Descuentos automáticos por volumen (paquetes 1x / 2x / 3x) aplicados a cada producto.
@@ -334,42 +323,50 @@ const VALOR_OTRO_DISTRITO = "__OTRO__";
    3. ESTADO DE LA APLICACIÓN Y REFERENCIAS AL DOM
    ========================================================================== */
 /**
- * Carga el catálogo guardado en este navegador o usa el catálogo base de app.js.
+ * Valida que una URL de imagen use únicamente rutas relativas locales o HTTPS.
+ */
+function esUrlImagenSegura(url) {
+  if (typeof url !== "string") return false;
+  const limpia = url.trim();
+  return (
+    limpia.startsWith("./") ||
+    limpia.startsWith("/") ||
+    limpia.startsWith("https://")
+  );
+}
+
+/**
+ * Carga el catálogo base definido en app.js (sanitizado).
  */
 function cargarCatalogoInicial() {
-  try {
-    const guardado = localStorage.getItem(CLAVE_STORAGE_CATALOGO);
-    if (guardado) {
-      const parsed = JSON.parse(guardado);
-      if (Array.isArray(parsed)) {
-        return parsed.map((prod) => ({ ...prod, activo: prod.activo !== false }));
-      }
-    }
-  } catch (error) {
-    console.warn("No se pudo leer el catálogo local, usando catálogo base:", error);
-  }
-  return CATALOGO_PRODUCTOS.map((prod) => ({ ...prod, activo: prod.activo !== false }));
+  return CATALOGO_PRODUCTOS.filter(
+    (prod) =>
+      prod &&
+      typeof prod.id === "string" &&
+      typeof prod.nombre === "string" &&
+      Number.isFinite(Number(prod.precio)) &&
+      Number(prod.precio) > 0
+  ).map((prod) => ({
+    ...prod,
+    precio: Number(prod.precio),
+    imagen: esUrlImagenSegura(prod.imagen) ? prod.imagen : "",
+    galeria: Array.isArray(prod.galeria)
+      ? prod.galeria.filter((src) => esUrlImagenSegura(src))
+      : undefined,
+    activo: prod.activo !== false,
+  }));
 }
 
 const catalogoInicial = cargarCatalogoInicial();
-const primerProductoActivo = catalogoInicial.find((p) => p.activo !== false);
 
 const estado = {
   catalogo: catalogoInicial,
   categoriaActiva: "Todos",
   terminoBusqueda: "",
-  // El pedido inicia con 1 unidad del primer producto activo para agilizar la prueba
-  /*carrito: primerProductoActivo
-    ? [{ productId: primerProductoActivo.id, cantidad: 1 }]
-    : [],
-    */
-  carrito: [], //carrito inicia vacío para que el usuario agregue productos
+  carrito: [], // carrito inicia vacío para que el usuario agregue productos
   modalProductoId: null,
   modalCantidadElegida: 1,
   toastTimer: null,
-  adminAutenticado: false,
-  adminEditandoId: null,
-  adminConfirmandoEliminarId: null,
 };
 
 const dom = {
@@ -453,41 +450,6 @@ const dom = {
   // Aviso flotante de confirmación rápida
   toast: document.getElementById("cart-toast"),
   toastText: document.getElementById("cart-toast-text"),
-
-  // Panel privado de administrador (oculto para clientes)
-  adminOverlay: document.getElementById("admin-overlay"),
-  adminLoginView: document.getElementById("admin-login-view"),
-  adminDashboardView: document.getElementById("admin-dashboard-view"),
-  adminLoginForm: document.getElementById("admin-login-form"),
-  adminPinInput: document.getElementById("admin-pin-input"),
-  adminLoginError: document.getElementById("admin-login-error"),
-  adminCancelLoginBtn: document.getElementById("admin-cancel-login-btn"),
-  adminStatsLine: document.getElementById("admin-stats-line"),
-  adminExportBtn: document.getElementById("admin-export-btn"),
-  adminResetTriggerBtn: document.getElementById("admin-reset-trigger-btn"),
-  adminResetConfirmBar: document.getElementById("admin-reset-confirm-bar"),
-  adminResetConfirmBtn: document.getElementById("admin-reset-confirm-btn"),
-  adminResetCancelBtn: document.getElementById("admin-reset-cancel-btn"),
-  adminLogoutBtn: document.getElementById("admin-logout-btn"),
-  adminFeedback: document.getElementById("admin-feedback"),
-  adminFormHeading: document.getElementById("admin-form-heading"),
-  adminCancelEditBtn: document.getElementById("admin-cancel-edit-btn"),
-  adminProductForm: document.getElementById("admin-product-form"),
-  adminProdId: document.getElementById("admin-prod-id"),
-  adminProdName: document.getElementById("admin-prod-name"),
-  adminProdSku: document.getElementById("admin-prod-sku"),
-  adminProdCategory: document.getElementById("admin-prod-category"),
-  adminCategoriesList: document.getElementById("admin-categories-list"),
-  adminProdPrice: document.getElementById("admin-prod-price"),
-  adminProdOldPrice: document.getElementById("admin-prod-old-price"),
-  adminProdImage: document.getElementById("admin-prod-image"),
-  adminProdSummary: document.getElementById("admin-prod-summary"),
-  adminProdDesc: document.getElementById("admin-prod-desc"),
-  adminProdBenefits: document.getElementById("admin-prod-benefits"),
-  adminProdActive: document.getElementById("admin-prod-active"),
-  adminFormError: document.getElementById("admin-form-error"),
-  adminSaveBtn: document.getElementById("admin-save-btn"),
-  adminProductsList: document.getElementById("admin-products-list"),
 };
 
 /* ==========================================================================
@@ -717,7 +679,14 @@ function renderizarGrillaCatalogo() {
     const fallback = document.createElement("div");
     fallback.className = "image-fallback";
     fallback.setAttribute("aria-hidden", "true");
-    fallback.innerHTML = `<span class="fallback-title">${producto.nombre}</span><span class="fallback-caption">${producto.categoria}</span>`;
+    const fallbackTitle = document.createElement("span");
+    fallbackTitle.className = "fallback-title";
+    fallbackTitle.textContent = producto.nombre;
+    const fallbackCaption = document.createElement("span");
+    fallbackCaption.className = "fallback-caption";
+    fallbackCaption.textContent = producto.categoria;
+    fallback.appendChild(fallbackTitle);
+    fallback.appendChild(fallbackCaption);
 
     figure.appendChild(img);
     figure.appendChild(fallback);
@@ -745,11 +714,22 @@ function renderizarGrillaCatalogo() {
 
     const priceRow = document.createElement("div");
     priceRow.className = "product-price-row";
-    priceRow.innerHTML = `
-      <span class="product-price tabular-nums">${formatearSoles(producto.precio)}</span>
-      <span class="product-compare tabular-nums">${formatearSoles(producto.precioAnterior)}</span>
-      ${ahorro > 0 ? `<span class="product-save">Ahorras S/ ${ahorro}</span>` : ""}
-    `;
+    const priceSpan = document.createElement("span");
+    priceSpan.className = "product-price tabular-nums";
+    priceSpan.textContent = formatearSoles(producto.precio);
+    priceRow.appendChild(priceSpan);
+    if (producto.precioAnterior > producto.precio) {
+      const compareSpan = document.createElement("span");
+      compareSpan.className = "product-compare tabular-nums";
+      compareSpan.textContent = formatearSoles(producto.precioAnterior);
+      priceRow.appendChild(compareSpan);
+    }
+    if (ahorro > 0) {
+      const saveSpan = document.createElement("span");
+      saveSpan.className = "product-save";
+      saveSpan.textContent = `Ahorras S/ ${ahorro}`;
+      priceRow.appendChild(saveSpan);
+    }
 
     // Acciones claras: Ver detalle + Agregar al pedido
     const actions = document.createElement("div");
@@ -834,7 +814,11 @@ function abrirModalProducto(productId) {
       thumbBtn.type = "button";
       thumbBtn.className = `modal-thumb-btn${index === 0 ? " is-active" : ""}`;
       thumbBtn.setAttribute("aria-label", `Ver imagen ${index + 1} de ${producto.nombre}`);
-      thumbBtn.innerHTML = `<img src="${src}" alt="" referrerpolicy="no-referrer" />`;
+      const thumbImg = document.createElement("img");
+      thumbImg.src = src;
+      thumbImg.alt = "";
+      thumbImg.referrerPolicy = "no-referrer";
+      thumbBtn.appendChild(thumbImg);
 
       thumbBtn.addEventListener("click", () => {
         dom.modalStage?.classList.remove("has-image-error");
@@ -892,13 +876,22 @@ function renderizarPaquetesEnModal(producto) {
         ? `${formatearSoles(calculo.precioUnitarioEfectivo)} c/u · Ahorras ${formatearSoles(calculo.descuento)}`
         : "Precio individual · Envío gratis Lima y Callao";
 
-    btn.innerHTML = `
-      <span>
-        <span class="modal-pack-title">${calculo.etiquetaPaquete}</span>
-        <span class="modal-pack-sub">${subtexto}</span>
-      </span>
-      <span class="modal-pack-price tabular-nums">${formatearSoles(calculo.totalLinea)}</span>
-    `;
+    const packTextWrap = document.createElement("span");
+    const packTitle = document.createElement("span");
+    packTitle.className = "modal-pack-title";
+    packTitle.textContent = calculo.etiquetaPaquete;
+    const packSub = document.createElement("span");
+    packSub.className = "modal-pack-sub";
+    packSub.textContent = subtexto;
+    packTextWrap.appendChild(packTitle);
+    packTextWrap.appendChild(packSub);
+
+    const packPrice = document.createElement("span");
+    packPrice.className = "modal-pack-price tabular-nums";
+    packPrice.textContent = formatearSoles(calculo.totalLinea);
+
+    btn.appendChild(packTextWrap);
+    btn.appendChild(packPrice);
 
     btn.addEventListener("click", () => {
       estado.modalCantidadElegida = cantidad;
@@ -1028,10 +1021,14 @@ function renderizarCarrito() {
 
     const info = document.createElement("div");
     info.className = "cart-item-info";
-    info.innerHTML = `
-      <p class="cart-item-name">${producto.nombre}</p>
-      <p class="cart-item-meta">${formatearSoles(producto.precio)} c/u${descuentoPct > 0 ? ` · -${descuentoPct}% aplicado` : ""}</p>
-    `;
+    const infoName = document.createElement("p");
+    infoName.className = "cart-item-name";
+    infoName.textContent = producto.nombre;
+    const infoMeta = document.createElement("p");
+    infoMeta.className = "cart-item-meta";
+    infoMeta.textContent = `${formatearSoles(producto.precio)} c/u${descuentoPct > 0 ? ` · -${descuentoPct}% aplicado` : ""}`;
+    info.appendChild(infoName);
+    info.appendChild(infoMeta);
 
     const priceCol = document.createElement("div");
     priceCol.className = "cart-item-price-col";
@@ -1218,8 +1215,8 @@ function actualizarNotaCobertura(departamento) {
   if (!dom.coverageNote) return;
   const esLimaOCallao = departamento === "Lima" || departamento === "Callao";
   dom.coverageNote.textContent = esLimaOCallao
-    ? "Cobertura directa Lima y Callao: entrega en 24 a 48h con pago al recibir en efectivo, Yape o Plin."
-    : `Envío a ${departamento}: despacho en 2 a 4 días hábiles por courier aliado o agencia (Shalom / Olva). Coordinamos por WhatsApp.`;
+    ? "Cobertura Lima y Callao: pago al recibir en efectivo, Yape o Plin. Confirmamos tu fecha estimada de entrega por WhatsApp tras registrar el pedido."
+    : `Envío a ${departamento}: despacho por courier aliado o agencia (Shalom / Olva). Confirmamos la fecha estimada de llegada por WhatsApp antes de despachar.`;
   dom.coverageNote.classList.remove("is-hidden");
 }
 
@@ -1428,20 +1425,32 @@ async function enviarPedidoAlWebhook(payload) {
     return { ok: true, demo: true };
   }
 
-  const respuesta = await fetch(WEBHOOK_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-
-  if (!respuesta.ok) {
-    throw new Error(`Error HTTP ${respuesta.status} al enviar al webhook`);
+  if (!WEBHOOK_URL.startsWith("https://")) {
+    throw new Error("WEBHOOK_URL debe usar HTTPS en producción.");
   }
 
-  return { ok: true, demo: false };
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const respuesta = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+
+    if (!respuesta.ok) {
+      throw new Error(`Error HTTP ${respuesta.status} al enviar al webhook`);
+    }
+
+    return { ok: true, demo: false };
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 /**
@@ -1642,445 +1651,6 @@ function inicializarInteraccionesUI() {
 }
 
 /* ==========================================================================
-   12. PANEL PRIVADO DE ADMINISTRADOR (OCULTO PARA CLIENTES)
-   Acceso exclusivo escribiendo #admin al final de la URL, ?panel=admin
-   o presionando la combinación de teclas Ctrl + Shift + A (o Alt + Shift + A).
-   ========================================================================== */
-
-/**
- * Guarda el catálogo actualizado en este navegador y refresca toda la tienda.
- */
-function guardarYRefrescarCatalogo() {
-  try {
-    localStorage.setItem(CLAVE_STORAGE_CATALOGO, JSON.stringify(estado.catalogo));
-  } catch (error) {
-    console.warn("No se pudo guardar en localStorage:", error);
-  }
-
-  // Retirar del carrito productos eliminados o pausados
-  const idsActivos = new Set(obtenerProductosVisibles().map((p) => p.id));
-  estado.carrito = estado.carrito.filter((item) => idsActivos.has(item.productId));
-
-  renderizarPestanasCategorias();
-  renderizarGrillaCatalogo();
-  renderizarCarrito();
-  renderizarListaAdmin();
-}
-
-/**
- * Muestra un aviso claro dentro del panel de administrador.
- */
-function mostrarAvisoAdmin(mensaje) {
-  if (!dom.adminFeedback) return;
-  dom.adminFeedback.textContent = mensaje;
-  dom.adminFeedback.classList.remove("is-hidden");
-}
-
-/**
- * Abre el panel privado (pide clave si aún no se autenticó en esta sesión).
- */
-function abrirPanelAdmin() {
-  if (!dom.adminOverlay) return;
-  dom.adminOverlay.classList.remove("is-hidden");
-  document.body.classList.add("modal-open");
-
-  if (estado.adminAutenticado) {
-    dom.adminLoginView?.classList.add("is-hidden");
-    dom.adminDashboardView?.classList.remove("is-hidden");
-    renderizarListaAdmin();
-  } else {
-    dom.adminDashboardView?.classList.add("is-hidden");
-    dom.adminLoginView?.classList.remove("is-hidden");
-    if (dom.adminLoginError) dom.adminLoginError.textContent = "";
-    if (dom.adminPinInput) {
-      dom.adminPinInput.value = "";
-      dom.adminPinInput.focus();
-    }
-  }
-}
-
-/**
- * Cierra el panel privado y limpia #admin de la URL para volver a la vista cliente.
- */
-function cerrarPanelAdmin() {
-  dom.adminOverlay?.classList.add("is-hidden");
-  document.body.classList.remove("modal-open");
-  dom.adminResetConfirmBar?.classList.add("is-hidden");
-
-  if (window.location.hash === "#admin" || window.location.search.includes("panel=admin")) {
-    const urlLimpia = window.location.pathname;
-    window.history.replaceState(null, "", urlLimpia);
-  }
-}
-
-/**
- * Genera un identificador limpio (slug) a partir del nombre del producto.
- */
-function generarIdProducto(nombre) {
-  const base = nombre
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 28);
-  return `${base || "producto"}-${Date.now().toString(36).slice(-4)}`;
-}
-
-/**
- * Restablece el formulario del panel al modo "Agregar nuevo producto".
- */
-function limpiarFormularioAdmin() {
-  estado.adminEditandoId = null;
-  dom.adminProductForm?.reset();
-  if (dom.adminProdId) dom.adminProdId.value = "";
-  if (dom.adminProdActive) dom.adminProdActive.checked = true;
-  if (dom.adminFormHeading) dom.adminFormHeading.textContent = "Agregar nuevo producto";
-  if (dom.adminSaveBtn) dom.adminSaveBtn.textContent = "Agregar producto al catálogo";
-  dom.adminCancelEditBtn?.classList.add("is-hidden");
-  if (dom.adminFormError) dom.adminFormError.textContent = "";
-}
-
-/**
- * Carga un producto existente en el formulario para editarlo.
- */
-function cargarProductoEnFormularioAdmin(productId) {
-  const producto = obtenerProductoPorId(productId);
-  if (!producto) return;
-
-  estado.adminEditandoId = producto.id;
-  if (dom.adminProdId) dom.adminProdId.value = producto.id;
-  if (dom.adminProdName) dom.adminProdName.value = producto.nombre;
-  if (dom.adminProdSku) dom.adminProdSku.value = producto.sku;
-  if (dom.adminProdCategory) dom.adminProdCategory.value = producto.categoria;
-  if (dom.adminProdPrice) dom.adminProdPrice.value = String(producto.precio);
-  if (dom.adminProdOldPrice) {
-    dom.adminProdOldPrice.value =
-      producto.precioAnterior > producto.precio ? String(producto.precioAnterior) : "";
-  }
-  if (dom.adminProdImage) dom.adminProdImage.value = producto.imagen;
-  if (dom.adminProdSummary) dom.adminProdSummary.value = producto.resumen;
-  if (dom.adminProdDesc) dom.adminProdDesc.value = producto.descripcion || "";
-  if (dom.adminProdBenefits) {
-    dom.adminProdBenefits.value = (producto.beneficios || []).join("\n");
-  }
-  if (dom.adminProdActive) dom.adminProdActive.checked = producto.activo !== false;
-
-  if (dom.adminFormHeading) dom.adminFormHeading.textContent = `Editando: ${producto.nombre}`;
-  if (dom.adminSaveBtn) dom.adminSaveBtn.textContent = "Guardar cambios";
-  dom.adminCancelEditBtn?.classList.remove("is-hidden");
-  if (dom.adminFormError) dom.adminFormError.textContent = "";
-  dom.adminProdName?.focus();
-}
-
-/**
- * Renderiza el listado completo de productos en el panel de administrador.
- */
-function renderizarListaAdmin() {
-  if (!dom.adminProductsList) return;
-
-  const total = estado.catalogo.length;
-  const activos = obtenerProductosVisibles().length;
-  if (dom.adminStatsLine) {
-    dom.adminStatsLine.textContent = `${total} en catálogo · ${activos} activos para clientes`;
-  }
-
-  // Actualizar sugerencias de categorías en el formulario
-  if (dom.adminCategoriesList) {
-    const categorias = Array.from(new Set(estado.catalogo.map((p) => p.categoria)));
-    dom.adminCategoriesList.innerHTML = "";
-    categorias.forEach((cat) => {
-      const opt = document.createElement("option");
-      opt.value = cat;
-      dom.adminCategoriesList.appendChild(opt);
-    });
-  }
-
-  dom.adminProductsList.innerHTML = "";
-
-  if (estado.catalogo.length === 0) {
-    const vacio = document.createElement("p");
-    vacio.className = "admin-subtitle";
-    vacio.textContent = "No hay productos en el catálogo. Usa el formulario de la izquierda para agregar el primero.";
-    dom.adminProductsList.appendChild(vacio);
-    return;
-  }
-
-  estado.catalogo.forEach((producto) => {
-    const activo = producto.activo !== false;
-    const confirmandoEliminar = estado.adminConfirmandoEliminarId === producto.id;
-
-    const row = document.createElement("div");
-    row.className = `admin-product-row${activo ? "" : " is-paused"}`;
-
-    const top = document.createElement("div");
-    top.className = "admin-row-top";
-
-    const thumb = document.createElement("img");
-    thumb.src = producto.imagen;
-    thumb.alt = producto.nombre;
-    thumb.className = "admin-row-thumb";
-    thumb.referrerPolicy = "no-referrer";
-
-    const info = document.createElement("div");
-    info.className = "admin-row-info";
-    info.innerHTML = `
-      <p class="admin-row-name">${producto.nombre}</p>
-      <p class="admin-row-meta">
-        ${producto.categoria} · SKU ${producto.sku} · <strong class="tabular-nums">${formatearSoles(producto.precio)}</strong> ·
-        <span class="${activo ? "admin-status-active" : "admin-status-paused"}">
-          ${activo ? "Activo" : "Pausado (oculto al cliente)"}
-        </span>
-      </p>
-    `;
-
-    top.appendChild(thumb);
-    top.appendChild(info);
-
-    const actions = document.createElement("div");
-    actions.className = "admin-row-actions";
-
-    // Botón Editar
-    const btnEdit = document.createElement("button");
-    btnEdit.type = "button";
-    btnEdit.className = "btn btn-secondary";
-    btnEdit.textContent = "Editar";
-    btnEdit.addEventListener("click", () => cargarProductoEnFormularioAdmin(producto.id));
-
-    // Botón Pausar / Activar (oculta sin borrar)
-    const btnToggle = document.createElement("button");
-    btnToggle.type = "button";
-    btnToggle.className = "btn btn-secondary";
-    btnToggle.textContent = activo ? "Pausar" : "Activar";
-    btnToggle.addEventListener("click", () => {
-      producto.activo = !activo;
-      guardarYRefrescarCatalogo();
-      mostrarAvisoAdmin(
-        producto.activo
-          ? `Producto activado y visible en tienda: ${producto.nombre}`
-          : `Producto pausado (oculto para clientes): ${producto.nombre}`
-      );
-    });
-
-    actions.appendChild(btnEdit);
-    actions.appendChild(btnToggle);
-
-    // Botón Eliminar con confirmación en línea (sin window.confirm)
-    if (confirmandoEliminar) {
-      const btnConfirmDel = document.createElement("button");
-      btnConfirmDel.type = "button";
-      btnConfirmDel.className = "btn admin-btn-danger";
-      btnConfirmDel.textContent = "Confirmar eliminación";
-      btnConfirmDel.addEventListener("click", () => {
-        estado.catalogo = estado.catalogo.filter((item) => item.id !== producto.id);
-        estado.adminConfirmandoEliminarId = null;
-        if (estado.adminEditandoId === producto.id) limpiarFormularioAdmin();
-        guardarYRefrescarCatalogo();
-        mostrarAvisoAdmin(`Producto eliminado definitivamente: ${producto.nombre}`);
-      });
-
-      const btnCancelDel = document.createElement("button");
-      btnCancelDel.type = "button";
-      btnCancelDel.className = "btn btn-secondary";
-      btnCancelDel.textContent = "Cancelar";
-      btnCancelDel.addEventListener("click", () => {
-        estado.adminConfirmandoEliminarId = null;
-        renderizarListaAdmin();
-      });
-
-      actions.appendChild(btnConfirmDel);
-      actions.appendChild(btnCancelDel);
-    } else {
-      const btnDelete = document.createElement("button");
-      btnDelete.type = "button";
-      btnDelete.className = "cart-remove-btn";
-      btnDelete.textContent = "Eliminar";
-      btnDelete.addEventListener("click", () => {
-        estado.adminConfirmandoEliminarId = producto.id;
-        renderizarListaAdmin();
-      });
-      actions.appendChild(btnDelete);
-    }
-
-    row.appendChild(top);
-    row.appendChild(actions);
-    dom.adminProductsList.appendChild(row);
-  });
-}
-
-/**
- * Copia al portapapeles el bloque listo para pegar en CATALOGO_PRODUCTOS de app.js.
- */
-async function copiarCodigoCatalogoParaAppJs() {
-  const codigoExportado = `const CATALOGO_PRODUCTOS = ${JSON.stringify(estado.catalogo, null, 2)};`;
-  try {
-    await navigator.clipboard.writeText(codigoExportado);
-    mostrarAvisoAdmin(
-      "Código copiado al portapapeles. Pégalo reemplazando CATALOGO_PRODUCTOS en app.js para publicar a todos tus clientes."
-    );
-  } catch {
-    // Respaldo si el navegador bloquea la API de portapapeles
-    const area = document.createElement("textarea");
-    area.value = codigoExportado;
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    document.body.removeChild(area);
-    mostrarAvisoAdmin(
-      "Código copiado. Pégalo reemplazando CATALOGO_PRODUCTOS en app.js para publicar tus cambios."
-    );
-  }
-}
-
-/**
- * Conecta las rutas ocultas (#admin, ?panel=admin, Ctrl+Shift+A) y eventos del panel.
- */
-function inicializarPanelAdminOculto() {
-  // Verificar si la URL actual ya solicita el panel privado
-  const verificarRutaPrivada = () => {
-    const params = new URLSearchParams(window.location.search);
-    if (window.location.hash === "#admin" || params.get("panel") === "admin") {
-      abrirPanelAdmin();
-    }
-  };
-
-  window.addEventListener("hashchange", verificarRutaPrivada);
-
-  // Atajo de teclado secreto (Ctrl+Shift+A o Alt+Shift+A) puedes cambiar la combinación si quieres
-  document.addEventListener("keydown", (evento) => {
-    const esAtajoAdmin =
-      (evento.ctrlKey || evento.altKey) && //alternativa para Ctrl o Alt
-      evento.shiftKey && // Shift
-      evento.key.toLowerCase() === "a";//
-    if (esAtajoAdmin) {// Evitar conflicto con Ctrl+Shift+A de otros programas
-      evento.preventDefault();
-      abrirPanelAdmin();
-    }
-  });
-
-  // Formulario de ingreso con clave privada
-  dom.adminLoginForm?.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-    const claveIngresada = dom.adminPinInput?.value.trim() || "";
-    if (claveIngresada !== ADMIN_CLAVE) {
-      if (dom.adminLoginError) {
-        dom.adminLoginError.textContent = "Clave incorrecta. Revisa ADMIN_CLAVE en app.js.";
-      }
-      dom.adminPinInput?.focus();
-      return;
-    }
-
-    estado.adminAutenticado = true;
-    if (dom.adminLoginError) dom.adminLoginError.textContent = "";
-    dom.adminLoginView?.classList.add("is-hidden");
-    dom.adminDashboardView?.classList.remove("is-hidden");
-    renderizarListaAdmin();
-  });
-
-  dom.adminCancelLoginBtn?.addEventListener("click", cerrarPanelAdmin);
-  dom.adminLogoutBtn?.addEventListener("click", () => {
-    estado.adminAutenticado = false;
-    limpiarFormularioAdmin();
-    cerrarPanelAdmin();
-  });
-
-  // Guardar producto nuevo o edición
-  dom.adminProductForm?.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-    if (dom.adminFormError) dom.adminFormError.textContent = "";
-
-    const nombre = dom.adminProdName?.value.trim() || "";
-    const sku = dom.adminProdSku?.value.trim().toUpperCase() || "";
-    const categoria = dom.adminProdCategory?.value.trim() || "";
-    const precio = Number(dom.adminProdPrice?.value);
-    const precioAnteriorRaw = Number(dom.adminProdOldPrice?.value);
-    const imagen = dom.adminProdImage?.value.trim() || "";
-    const resumen = dom.adminProdSummary?.value.trim() || "";
-    const descripcion = dom.adminProdDesc?.value.trim() || resumen;
-    const beneficios = (dom.adminProdBenefits?.value || "")
-      .split("\n")
-      .map((linea) => linea.trim())
-      .filter(Boolean);
-    const activo = Boolean(dom.adminProdActive?.checked);
-
-    if (!nombre || !sku || !categoria || !imagen || !resumen || !(precio > 0)) {
-      if (dom.adminFormError) {
-        dom.adminFormError.textContent =
-          "Completa todos los campos obligatorios y asegúrate de ingresar un precio mayor a 0.";
-      }
-      return;
-    }
-
-    const precioAnterior =
-      precioAnteriorRaw > precio ? precioAnteriorRaw : Number((precio * 1.3).toFixed(2));
-
-    if (estado.adminEditandoId) {
-      const idx = estado.catalogo.findIndex((p) => p.id === estado.adminEditandoId);
-      if (idx !== -1) {
-        estado.catalogo[idx] = {
-          ...estado.catalogo[idx],
-          nombre,
-          sku,
-          categoria,
-          precio,
-          precioAnterior,
-          imagen,
-          resumen,
-          descripcion,
-          beneficios: beneficios.length > 0 ? beneficios : [resumen],
-          activo,
-        };
-      }
-      mostrarAvisoAdmin(`Producto actualizado: ${nombre}`);
-    } else {
-      estado.catalogo.unshift({
-        id: generarIdProducto(nombre),
-        sku,
-        nombre,
-        categoria,
-        resumen,
-        descripcion,
-        beneficios: beneficios.length > 0 ? beneficios : [resumen],
-        precio,
-        precioAnterior,
-        calificacion: "4.9",
-        resenas: 1,
-        imagen,
-        activo,
-      });
-      mostrarAvisoAdmin(`Producto agregado al catálogo: ${nombre}`);
-    }
-
-    limpiarFormularioAdmin();
-    guardarYRefrescarCatalogo();
-  });
-
-  dom.adminCancelEditBtn?.addEventListener("click", limpiarFormularioAdmin);
-  dom.adminExportBtn?.addEventListener("click", copiarCodigoCatalogoParaAppJs);
-
-  // Confirmación en línea para restaurar el catálogo base
-  dom.adminResetTriggerBtn?.addEventListener("click", () => {
-    dom.adminResetConfirmBar?.classList.remove("is-hidden");
-  });
-  dom.adminResetCancelBtn?.addEventListener("click", () => {
-    dom.adminResetConfirmBar?.classList.add("is-hidden");
-  });
-  dom.adminResetConfirmBtn?.addEventListener("click", () => {
-    localStorage.removeItem(CLAVE_STORAGE_CATALOGO);
-    estado.catalogo = CATALOGO_PRODUCTOS.map((prod) => ({ ...prod, activo: true }));
-    estado.adminConfirmandoEliminarId = null;
-    limpiarFormularioAdmin();
-    dom.adminResetConfirmBar?.classList.add("is-hidden");
-    guardarYRefrescarCatalogo();
-    mostrarAvisoAdmin("Catálogo restaurado a los productos originales de app.js.");
-  });
-
-  verificarRutaPrivada();
-}
-
-/* ==========================================================================
    13. INICIALIZACIÓN GLOBAL
    ========================================================================== */
 function inicializarAplicacion() {
@@ -2091,7 +1661,6 @@ function inicializarAplicacion() {
   inicializarValidacionEnVivo();
   inicializarEnvioFormulario();
   inicializarInteraccionesUI();
-  inicializarPanelAdminOculto();
 }
 
 if (document.readyState === "loading") {

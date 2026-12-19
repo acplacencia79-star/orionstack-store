@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es-PE">
   <head>
     <!-- ===================================================================
@@ -97,7 +97,7 @@
             <dl class="hero-facts">
               <div class="fact-item">
                 <dt>Lima y Callao</dt>
-                <dd>Entrega en 24 a 48 horas</dd>
+                <dd>Fecha estimada confirmada tras el pedido</dd>
               </div>
               <div class="fact-item">
                 <dt>Todo el Perú</dt>
@@ -261,10 +261,10 @@
 
             <article class="benefit-card">
               <span class="benefit-index tabular-nums">04.</span>
-              <h3 class="benefit-title">Garantía directa de 30 días</h3>
+              <h3 class="benefit-title">Soporte y garantía directa</h3>
               <p class="benefit-text">
-                Todos los productos pasan por revisión antes de salir de almacén en Lima y
-                cuentan con soporte y cambio rápido por falla de fábrica.
+                Atendemos cualquier inconveniente o falla de fábrica directamente por
+                WhatsApp para validar tu caso y brindarte una solución rápida.
               </p>
             </article>
           </div>
@@ -647,19 +647,19 @@
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">¿Cuánto demora el envío a provincias del Perú?</summary>
+              <summary class="faq-question">¿Cuánto demora la entrega de mi pedido?</summary>
               <p class="faq-answer">
-                Para Lima Metropolitana y Callao entregamos en 24 a 48 horas hábiles. Para
-                provincias, despachamos por courier aliado o agencia (Shalom / Olva) con un
-                tiempo estimado de 2 a 4 días hábiles.
+                El tiempo exacto depende de tu distrito o ciudad y de la disponibilidad del
+                courier. Al registrar tu pedido, te confirmamos la fecha estimada de llegada
+                directamente por WhatsApp antes de despachar.
               </p>
             </details>
 
             <details class="faq-item">
               <summary class="faq-question">¿Los productos tienen garantía?</summary>
               <p class="faq-answer">
-                Todos los artículos del catálogo cuentan con 30 días de garantía directa por
-                defectos de fábrica. Cualquier consulta la atendemos rápidamente por WhatsApp.
+                Sí, brindamos soporte directo por WhatsApp ante defectos de fábrica. La
+                cobertura y el proceso de cambio se validan según el producto adquirido.
               </p>
             </details>
           </div>
@@ -757,274 +757,14 @@
          =================================================================== -->
     <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Resumen rápido del pedido">
       <div class="sticky-price-info">
-        <span class="sticky-label" id="sticky-bar-count">1 producto · Pagas al recibir</span>
-        <strong class="sticky-price tabular-nums" id="sticky-bar-price">S/ 159.00</strong>
+        <span class="sticky-label" id="sticky-bar-count">0 productos · Pagas al recibir</span>
+        <strong class="sticky-price tabular-nums" id="sticky-bar-price">S/ 0.00</strong>
       </div>
       <a href="#pedido" class="btn btn-primary btn-sm" data-scroll-order>
         Finalizar pedido
       </a>
     </div>
 
-    <!-- ===================================================================
-         PANEL PRIVADO DE ADMINISTRADOR (100% OCULTO PARA EL CLIENTE)
-         No existe ningún botón ni enlace hacia este panel en la tienda.
-         Solo se abre escribiendo #admin al final de la URL o con Ctrl+Shift+A.
-         =================================================================== -->
-    <div
-      class="admin-overlay is-hidden"
-      id="admin-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="admin-dialog-title"
-    >
-      <div class="admin-shell">
-        <!-- Pantalla 1: Acceso mediante clave de administrador -->
-        <section class="admin-login-card" id="admin-login-view">
-          <p class="meta-line"><span>Zona privada</span><span aria-hidden="true">·</span><span>Solo administrador</span></p>
-          <h2 id="admin-dialog-title" class="admin-title">Acceso al gestor de catálogo</h2>
-          <p class="admin-subtitle">
-            Ingresa tu clave de administrador definida en <code>ADMIN_CLAVE</code> dentro de <code>app.js</code>.
-          </p>
-
-          <form id="admin-login-form" class="admin-login-form" novalidate>
-            <div class="field">
-              <label for="admin-pin-input" class="field-label">Clave de acceso</label>
-              <input
-                type="password"
-                id="admin-pin-input"
-                class="field-input"
-                placeholder="Ingresa tu clave privada"
-                autocomplete="current-password"
-                required
-              />
-              <p class="field-error" id="admin-login-error" role="alert"></p>
-            </div>
-
-            <div class="admin-login-actions">
-              <button type="submit" class="btn btn-primary">Ingresar al panel</button>
-              <button type="button" class="btn btn-secondary" id="admin-cancel-login-btn">
-                Volver a la tienda
-              </button>
-            </div>
-          </form>
-        </section>
-
-        <!-- Pantalla 2: Gestor visual de productos (Agregar, Editar, Pausar, Eliminar y Exportar) -->
-        <section class="admin-dashboard is-hidden" id="admin-dashboard-view">
-          <header class="admin-header">
-            <div>
-              <p class="meta-line">
-                <span>Panel privado</span>
-                <span aria-hidden="true">·</span>
-                <span id="admin-stats-line">6 productos en catálogo</span>
-              </p>
-              <h2 class="admin-title">Gestión de catálogo Aliclik</h2>
-            </div>
-
-            <div class="admin-header-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="admin-export-btn">
-                Copiar código para app.js
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" id="admin-reset-trigger-btn">
-                Restaurar base
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" id="admin-logout-btn">
-                Salir a la tienda
-              </button>
-            </div>
-          </header>
-
-          <!-- Confirmación segura en línea antes de restaurar el catálogo original -->
-          <div class="admin-confirm-bar is-hidden" id="admin-reset-confirm-bar">
-            <span>¿Restaurar el catálogo original de <code>app.js</code>? Se perderán los cambios locales.</span>
-            <div class="admin-confirm-actions">
-              <button type="button" class="btn btn-sm admin-btn-danger" id="admin-reset-confirm-btn">
-                Sí, restaurar
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" id="admin-reset-cancel-btn">
-                Cancelar
-              </button>
-            </div>
-          </div>
-
-          <!-- Nota clara de publicación sin servidor -->
-          <p class="admin-storage-note">
-            Los cambios se aplican de inmediato en este navegador para previsualizar. Cuando termines de editar tus productos,
-            haz clic en <strong>Copiar código para app.js</strong> y reemplaza la constante <code>CATALOGO_PRODUCTOS</code> en
-            <code>app.js</code> para que todos tus clientes vean los cambios.
-          </p>
-
-          <!-- Aviso de estado para cada acción del administrador -->
-          <div class="admin-feedback is-hidden" id="admin-feedback" role="status" aria-live="polite"></div>
-
-          <div class="admin-grid">
-            <!-- Columna izquierda: Formulario para agregar o editar un producto -->
-            <div class="admin-panel-card">
-              <div class="admin-card-head">
-                <h3 class="panel-title" id="admin-form-heading">Agregar nuevo producto</h3>
-                <button type="button" class="text-action-btn is-hidden" id="admin-cancel-edit-btn">
-                  Cancelar edición
-                </button>
-              </div>
-
-              <form id="admin-product-form" class="admin-product-form" novalidate>
-                <input type="hidden" id="admin-prod-id" />
-
-                <div class="field">
-                  <label for="admin-prod-name" class="field-label">
-                    Nombre del producto <span class="required-mark">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="admin-prod-name"
-                    class="field-input"
-                    placeholder="Ej. Humidificador Aromático LED"
-                    required
-                  />
-                </div>
-
-                <div class="field-row">
-                  <div class="field">
-                    <label for="admin-prod-sku" class="field-label">
-                      SKU / Código Aliclik <span class="required-mark">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="admin-prod-sku"
-                      class="field-input"
-                      placeholder="Ej. ALC-HUM-07"
-                      required
-                    />
-                  </div>
-
-                  <div class="field">
-                    <label for="admin-prod-category" class="field-label">
-                      Categoría <span class="required-mark">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="admin-prod-category"
-                      list="admin-categories-list"
-                      class="field-input"
-                      placeholder="Ej. Hogar, Tecnología..."
-                      required
-                    />
-                    <datalist id="admin-categories-list"></datalist>
-                  </div>
-                </div>
-
-                <div class="field-row">
-                  <div class="field">
-                    <label for="admin-prod-price" class="field-label">
-                      Precio de venta (S/) <span class="required-mark">*</span>
-                    </label>
-                    <input
-                      type="number"
-                      id="admin-prod-price"
-                      class="field-input"
-                      min="1"
-                      step="0.5"
-                      placeholder="99.00"
-                      required
-                    />
-                  </div>
-
-                  <div class="field">
-                    <label for="admin-prod-old-price" class="field-label">
-                      Precio anterior (S/) <span class="optional-mark">(Opcional)</span>
-                    </label>
-                    <input
-                      type="number"
-                      id="admin-prod-old-price"
-                      class="field-input"
-                      min="0"
-                      step="0.5"
-                      placeholder="139.00"
-                    />
-                  </div>
-                </div>
-
-                <div class="field">
-                  <label for="admin-prod-image" class="field-label">
-                    Ruta o URL de la foto <span class="required-mark">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="admin-prod-image"
-                    class="field-input"
-                    placeholder="./assets/images/mi-foto.jpg o https://..."
-                    required
-                  />
-                  <p class="field-hint">
-                    Puedes pegar la URL de una imagen o usar una foto guardada en <code>./assets/images/</code>.
-                  </p>
-                </div>
-
-                <div class="field">
-                  <label for="admin-prod-summary" class="field-label">
-                    Resumen corto (1 línea para la tarjeta) <span class="required-mark">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="admin-prod-summary"
-                    class="field-input"
-                    placeholder="Ej. Aroma continuo por 8 horas con luz cálida y apagado automático."
-                    required
-                  />
-                </div>
-
-                <div class="field">
-                  <label for="admin-prod-desc" class="field-label">
-                    Descripción completa (para el detalle)
-                  </label>
-                  <textarea
-                    id="admin-prod-desc"
-                    class="field-input field-textarea"
-                    rows="3"
-                    placeholder="Explica los beneficios principales y cómo se usa el producto..."
-                  ></textarea>
-                </div>
-
-                <div class="field">
-                  <label for="admin-prod-benefits" class="field-label">
-                    Beneficios (escribe uno por línea)
-                  </label>
-                  <textarea
-                    id="admin-prod-benefits"
-                    class="field-input field-textarea"
-                    rows="3"
-                    placeholder="Silencioso para dormitorio&#10;Carga USB-C universal&#10;Incluye cable y manual en español"
-                  ></textarea>
-                </div>
-
-                <label class="admin-checkbox-row">
-                  <input type="checkbox" id="admin-prod-active" checked />
-                  <span>Producto activo (visible para los clientes en la tienda)</span>
-                </label>
-
-                <p class="field-error" id="admin-form-error" role="alert"></p>
-
-                <button type="submit" class="btn btn-primary btn-block" id="admin-save-btn">
-                  Agregar producto al catálogo
-                </button>
-              </form>
-            </div>
-
-            <!-- Columna derecha: Listado de productos actuales para editar, pausar o eliminar -->
-            <div class="admin-panel-card">
-              <div class="admin-card-head">
-                <h3 class="panel-title">Productos cargados</h3>
-                <span class="admin-list-hint">Los pausados no aparecen a los clientes</span>
-              </div>
-
-              <div class="admin-products-list" id="admin-products-list">
-                <!-- Generado dinámicamente desde app.js -->
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
 
     <!-- Lógica de la tienda (separada en app.js) -->
     <script type="module" src="./app.js"></script>
